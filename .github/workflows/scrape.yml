@@ -90,14 +90,6 @@ jobs:
           NOTION_PAGE_URL: ${{ secrets.NOTION_PAGE_URL_DUNYA }}
         run: node scrape_notion.js
 
-      - name: 'DUNYA DEBUG: Verify Scraped Content'
-        run: |
-          echo "--- Listing files in directory ---"
-          ls -l
-          echo "--- Content of notion_DUNYA.txt ---"
-          cat notion_DUNYA.txt || echo "notion_DUNYA.txt not found"
-          echo "--- End of notion_DUNYA.txt ---"
-
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
