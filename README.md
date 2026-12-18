@@ -25,11 +25,11 @@ This project demonstrates a full CI/CD pipeline, from headless browser scraping 
 
 - **Dual-Stream Processing**: Runs two independent jobs sequentially (`Deen` → `Dunya`) to scrape, process, and deliver content from separate Notion pages to separate Discord channels.
 - **Smart Snippet Selection**:
-    - **Guaranteed Count**: Delivers exactly 10 snippets per day, per stream.
+    - **Daily Target**: Selects up to 10 eligible snippets per stream. A run may send fewer when there is less content available.
     - **Intelligent Deduplication**: Avoids sending variations of the same core message by grouping snippets that start with the same line.
     - **Content-Aware Alternation**: Alternates between predefined content categories to ensure variety.
     - **7-Day Memory**: Tracks sent snippets in a JSON history file to prevent repeats within a week.
-- **Robust Message Handling**: Automatically splits content into multiple messages to respect Discord's 2000-character limit, ensuring all 10 snippets are delivered.
+- **Message Length**: Splits outgoing content as needed to respect Discord’s 2,000-character message limit.
 - **Fully Automated**: Uses a `cron`-scheduled GitHub Actions workflow for a "set it and forget it" daily execution.
 - **Secure Configuration**: Manages all sensitive URLs and tokens using encrypted GitHub Secrets.
 
